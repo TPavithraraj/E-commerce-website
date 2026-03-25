@@ -10,7 +10,7 @@
 2. Create MongoDB Atlas cluster + get MONGODB_URI
 3. Add full ecommerce backend features (auth, products, cart, orders - models/routes)
 4. ✅ Created frontend/package.json (Vite React Tailwind), netlify.toml
-5. Init git, add remote, commit/push to GitHub
+5. ✅ Init git, committed/pushed to https://github.com/TPavithraraj/E-commerce-website main
 6. Test locally
 7. Deploy backend to Render (link GitHub repo)
 8. Deploy frontend to Netlify
