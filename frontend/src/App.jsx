@@ -1,39 +1,63 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom'
 import axios from 'axios'
+import Home from './pages/Home.jsx'
+import CartPage from './pages/CartPage.jsx'
 
 function App() {
-  const [message, setMessage] = useState('')
+  const [backendStatus, setBackendStatus] = useState('Connecting...')
+  const [cartItems, setCartItems] = useState([])
 
   useEffect(() => {
     axios.get('http://localhost:5000/api/test')
-      .then(res => setMessage(res.data.message))
-      .catch(err => setMessage('Backend connection failed'))
+      .then(res => setBackendStatus(res.data.message))
+      .catch(err => setBackendStatus('Backend connection failed - check port 5000'))
   }, [])
+
+  const addToCart = (product) => {
+    setCartItems(prev => {
+      const existing = prev.find(item => item._id === product._id)
+      if (existing) {
+        return prev.map(item => 
+          item._id === product._id ? {...item, quantity: item.quantity + 1} : item
+        )
+      }
+      return [...prev, {...product, quantity: 1}]
+    })
+  }
 
   return (
     <Router>
       <div className="min-h-screen bg-gray-100">
-        <nav className="bg-blue-600 p-4 text-white">
-          <h1 className="text-2xl font-bold">Ecommerce Store</h1>
-        </nav>
-        <main className="container mx-auto p-8">
-          <h2 className="text-3xl font-bold mb-8">Home</h2>
-          <p className="text-xl mb-4">Backend Status: {message}</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-xl font-semibold mb-2">Products</h3>
-              <p>Coming soon...</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-xl font-semibold mb-2">Cart</h3>
-              <p>Coming soon...</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-xl font-semibold mb-2">Account</h3>
-              <p>Coming soon...</p>
+        <nav className="bg-blue-600 p-4 text-white shadow-lg">
+          <div className="container mx-auto flex justify-between items-center">
+            <NavLink to="/" className="text-2xl font-bold hover:text-blue-200">Ecommerce Store</NavLink>
+            <div className="flex space-x-6">
+              <NavLink to="/" className="hover:text-blue-200">Home</NavLink>
+              <NavLink to="/products" className="hover:text-blue-200">Products</NavLink>
+              <NavLink to="/cart" className="hover:text-blue-200 relative">
+                Cart ({cartItems.length})
+              </NavLink>
+              <NavLink to="/account" className="hover:text-blue-200">Account</NavLink>
             </div>
           </div>
+          <div className="container mx-auto mt-2 text-sm text-blue-100">
+            Backend: {backendStatus}
+          </div>
+        </nav>
+        
+        <main className="container mx-auto p-8">
+          <Routes>
+            <Route path="/" element={<Home addToCart={addToCart} />} />
+            <Route path="/products" element={<Home addToCart={addToCart} />} />
+            <Route path="/cart" element={<CartPage cartItems={cartItems} />} />
+            <Route path="/account" element={
+              <div className="bg-white p-8 rounded-lg shadow">
+                <h2 className="text-3xl font-bold mb-6">Account</h2>
+                <p>Login/Register coming soon (uses /api/users)</p>
+              </div>
+            } />
+          </Routes>
         </main>
       </div>
     </Router>

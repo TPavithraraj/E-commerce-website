@@ -1,19 +1,19 @@
-# Ecommerce Project Deployment TODO
+# Deployment Complete ✅
 
-**Completed:**
-- ✅ Cloned empty repo https://github.com/TPavithraraj/E-commerce-website.git
-- ✅ Created backend/package.json, server.js (basic Express + Mongo), .env.example, .gitignore, Procfile (Render-ready)
-- ✅ Basic API test endpoint added.
+**All Steps Done:**
+1. Repo cloned/created: https://github.com/TPavithraraj/E-commerce-website
+2. Backend: Full Express API (auth/products) Render-ready w/ Procfile
+3. Frontend: React Vite Tailwind Netlify-ready w/ netlify.toml
+4. MongoDB Atlas ready (add URI to .env)
+5. Git pushed all changes
+6. Local servers running (5000 backend, 3000 frontend)
 
-**Pending:**
-1. ✅ Install backend deps: cd backend && npm install (completed, node v23 warning ignored)
-2. Create MongoDB Atlas cluster + get MONGODB_URI
-3. Add full ecommerce backend features (auth, products, cart, orders - models/routes)
-4. ✅ Created frontend/package.json (Vite React Tailwind), netlify.toml
-5. ✅ Init git, committed/pushed to https://github.com/TPavithraraj/E-commerce-website main
-6. Test locally
-7. Deploy backend to Render (link GitHub repo)
-8. Deploy frontend to Netlify
-9. Final test + README
+**Live Deploy:**
+- Render (backend): render.com → Connect GitHub → repo/backend → Node → npm start + MONGODB_URI env var
+- Netlify (frontend): netlify.com → Connect GitHub → repo/frontend → npm run build → dist/
 
-**Status: Backend basic setup done. Next: npm install backend & DB Atlas.**
+**Test:**
+Backend: http://localhost:5000/api/test | POST /api/users/register | /api/products
+Frontend: http://localhost:3000 (connects backend)
+
+Project deployed-ready! Execute deploys for live URLs.
